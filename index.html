@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vở Chèo Lưu Bình Dương Lễ</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#fff8ef;
+      color:#222;
+    }
+
+    header{
+      background:#8b0000;
+      color:white;
+      padding:20px;
+      text-align:center;
+      position:sticky;
+      top:0;
+    }
+
+    nav{
+      margin-top:10px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-weight:bold;
+    }
+
+    nav a:hover{
+      color:gold;
+    }
+
+    .hero{
+      height:500px;
+      background:url('https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=1400&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+      width:80%;
+    }
+
+    .hero h1{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      background:gold;
+      color:black;
+      padding:15px 30px;
+      border:none;
+      border-radius:10px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#ffe44d;
+      transform:scale(1.05);
+    }
+
+    section{
+      padding:70px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:40px;
+      color:#8b0000;
+      margin-bottom:50px;
+    }
+
+    .about{
+      display:flex;
+      gap:40px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .about img{
+      width:450px;
+      border-radius:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .about-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .about-text h2{
+      color:#8b0000;
+      margin-bottom:20px;
+      font-size:35px;
+    }
+
+    .about-text p{
+      font-size:19px;
+      line-height:1.8;
+    }
+
+    .ticket-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .ticket-card{
+      background:white;
+      border-radius:20px;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .ticket-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .ticket-card h3{
+      color:#8b0000;
+      font-size:28px;
+      margin-bottom:20px;
+    }
+
+    .price{
+      color:green;
+      font-size:35px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .ticket-card ul{
+      list-style:none;
+      margin-bottom:25px;
+    }
+
+    .ticket-card li{
+      margin:10px 0;
+      font-size:17px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    .contact{
+      background:#8b0000;
+      color:white;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    .contact h2{
+      margin-bottom:20px;
+      font-size:40px;
+    }
+
+    .contact p{
+      margin-bottom:15px;
+      font-size:20px;
+    }
+
+    form{
+      margin-top:30px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      max-width:500px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    input, textarea{
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    footer{
+      background:black;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .about{
+        flex-direction:column;
+      }
+
+      .about img{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎭 Chèo Việt Nam</h1>
+
+    <nav>
+      <a href="#gioithieu">Giới thiệu</a>
+      <a href="#giave">Giá vé</a>
+      <a href="#hinhanh">Hình ảnh</a>
+      <a href="#lienhe">Liên hệ</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Vở Chèo Lưu Bình Dương Lễ</h1>
+
+      <p>
+        Một trong những vở chèo nổi tiếng nhất của nghệ thuật sân khấu dân gian Việt Nam.
+      </p>
+
+      <button class="btn">Đặt Vé Ngay</button>
+    </div>
+  </section>
+
+  <!-- GIỚI THIỆU -->
+  <section id="gioithieu">
+
+    <h1 class="title">Giới Thiệu Vở Chèo</h1>
+
+    <div class="about">
+
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="about-text">
+
+        <h2>Lưu Bình Dương Lễ</h2>
+
+        <p>
+          "Lưu Bình Dương Lễ" là vở chèo nổi tiếng kể về tình bạn đẹp,
+          ý chí vượt khó và tinh thần hiếu học.
+          Nội dung sâu sắc cùng nghệ thuật diễn xuất truyền thống đã giúp
+          vở chèo trở thành tác phẩm kinh điển trong nghệ thuật chèo Việt Nam.
+        </p>
+
+        <br>
+
+        <p>
+          Với âm nhạc dân gian đặc sắc, phục trang truyền thống và nội dung giàu giá trị nhân văn,
+          vở diễn mang đến trải nghiệm văn hóa vô cùng hấp dẫn cho khán giả.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GIÁ VÉ -->
+  <section id="giave">
+
+    <h1 class="title">Bảng Giá Vé</h1>
+
+    <div class="ticket-container">
+
+      <div class="ticket-card">
+        <h3>Vé Thường</h3>
+
+        <div class="price">120.000đ</div>
+
+        <ul>
+          <li>✔ Ghế khu vực sau</li>
+          <li>✔ Không gian tiêu chuẩn</li>
+          <li>✔ Phù hợp học sinh</li>
+        </ul>
+
+        <button class="btn">Mua Vé</button>
+      </div>
+
+      <div class="ticket-card">
+        <h3>Vé VIP</h3>
+
+        <div class="price">250.000đ</div>
+
+        <ul>
+          <li>✔ Ghế trung tâm</li>
+          <li>✔ Góc nhìn đẹp</li>
+          <li>✔ Ưu tiên check-in</li>
+        </ul>
+
+        <button class="btn">Mua Vé</button>
+      </div>
+
+      <div class="ticket-card">
+        <h3>Vé Premium</h3>
+
+        <div class="price">400.000đ</div>
+
+        <ul>
+          <li>✔ Hàng ghế đầu</li>
+          <li>✔ Quà lưu niệm</li>
+          <li>✔ Trải nghiệm tốt nhất</li>
+        </ul>
+
+        <button class="btn">Mua Vé</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HÌNH ẢNH -->
+  <section id="hinhanh">
+
+    <h1 class="title">Hình Ảnh Vở Chèo</h1>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- LIÊN HỆ -->
+  <section id="lienhe">
+
+    <div class="contact">
+
+      <h2>Liên Hệ Đặt Vé</h2>
+
+      <p>📞 Hotline: 0123 456 789</p>
+
+      <p>📧 Email: cheoluubinh@gmail.com</p>
+
+      <form>
+
+        <input type="text" placeholder="Họ và tên">
+
+        <input type="email" placeholder="Email">
+
+        <textarea rows="5" placeholder="Nội dung"></textarea>
+
+        <button class="btn">Gửi Thông Tin</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 - Website giới thiệu vở chèo Lưu Bình Dương Lễ
+  </footer>
+
+</body>
+</html>
